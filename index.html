@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="brand-badge">CE</span>
+      <div>
+        <h1 class="topbar__title">Conecta Empleo</h1>
+        <p class="topbar__subtitle">Portal de oportunidades laborales</p>
+      </div>
+    </div>
+
+    <nav class="topbar__nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn is-active" data-view="view-vacantes">Vacantes</button>
+      <button type="button" class="nav-btn" data-view="view-postulaciones">Mis postulaciones</button>
+      <button type="button" class="nav-btn" data-view="view-perfil">Perfil</button>
+    </nav>
+
+    <button type="button" id="btn-contrast" class="contrast-btn" aria-pressed="false">
+      Alto contraste
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Vista 1: Vacantes -->
+    <section id="view-vacantes" class="view is-active" aria-labelledby="title-vacantes">
+      <div class="view-header">
+        <div>
+          <h2 id="title-vacantes">Vacantes disponibles</h2>
+          <p class="muted">Explora oportunidades y postula en un paso.</p>
+        </div>
+        <div class="controls">
+          <label for="search-input" class="sr-only">Buscar vacante</label>
+          <input id="search-input" type="search" placeholder="Buscar por cargo o área..." />
+          <label for="modality-select" class="sr-only">Filtrar por modalidad</label>
+          <select id="modality-select">
+            <option value="todas">Todas las modalidades</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="vacantes-list" class="cards-grid"></div>
+    </section>
+
+    <!-- Vista 2: Mis postulaciones -->
+    <section id="view-postulaciones" class="view" aria-labelledby="title-postulaciones">
+      <div class="view-header">
+        <div>
+          <h2 id="title-postulaciones">Mis postulaciones</h2>
+          <p class="muted">Seguimiento del estado de tus procesos.</p>
+        </div>
+        <span id="postulaciones-count" class="pill">0 postulaciones</span>
+      </div>
+
+      <div id="postulaciones-list" class="stack-list"></div>
+    </section>
+
+    <!-- Vista 3: Perfil -->
+    <section id="view-perfil" class="view" aria-labelledby="title-perfil">
+      <div class="view-header">
+        <div>
+          <h2 id="title-perfil">Perfil del postulante</h2>
+          <p class="muted">Mantén tu información de contacto y disponibilidad al día.</p>
+        </div>
+      </div>
+
+      <form id="perfil-form" class="card profile-form">
+        <div class="field">
+          <label for="perfil-nombre">Nombre completo</label>
+          <input id="perfil-nombre" type="text" value="Adrian Sulca" required />
+        </div>
+        <div class="field">
+          <label for="perfil-rol">Área o rol principal</label>
+          <input id="perfil-rol" type="text" value="Desarrollador Junior / Soporte TI" required />
+        </div>
+        <div class="field">
+          <label for="perfil-disponibilidad">Disponibilidad</label>
+          <select id="perfil-disponibilidad">
+            <option value="Inmediata" selected>Inmediata</option>
+            <option value="En 2 semanas">En 2 semanas</option>
+            <option value="Prácticas / Tiempo parcial">Prácticas / Tiempo parcial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="perfil-resumen">Resumen profesional</label>
+          <textarea id="perfil-resumen" rows="3">Interés en desarrollo web, interfaces centradas en el usuario y trabajo colaborativo.</textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Guardar cambios</button>
+          <span id="perfil-status" class="status-msg" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
